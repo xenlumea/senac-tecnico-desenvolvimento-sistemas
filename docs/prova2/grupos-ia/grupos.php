@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CRUD de Grupos de Produtos com PHP e SQLite Nativo (PDO)
  * Doceria da Vovó Maria - Confeitaria

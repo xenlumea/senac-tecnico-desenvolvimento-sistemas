@@ -11,12 +11,17 @@ const listaDeSalariosElemento = document.getElementById('lista-de-salarios');
 
 const inputMediaCalculada = document.getElementById('media-calculada');
 
-const formatadorBrasil = new Intl.NumberFormat('pt-br', { currency: 'BRL', style: 'currency' });
+const formatadorBrasil = new Intl.NumberFormat('pt-br', {
+    currency: 'BRL',
+    style: 'currency'
+});
 
 const salarios = [];
 
 function salvarSalario() {
-    const salarioBruto = parseFloat(parseFloat(inputSalarioBruto.value).toFixed(2));
+    const salarioBruto = parseFloat(
+        parseFloat(inputSalarioBruto.value).toFixed(2)
+    );
     salarios.push(salarioBruto);
 
     const li = document.createElement('li');

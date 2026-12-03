@@ -7,7 +7,9 @@ const imagemJogadorElemento = document.getElementById('imagem-jogador');
 const imagemComputadorElemento = document.getElementById('imagem-computador');
 
 const mensagemJogadorElemento = document.getElementById('msg-escolha-jogador');
-const mensagemComputadorElemento = document.getElementById('msg-escolha-computador');
+const mensagemComputadorElemento = document.getElementById(
+    'msg-escolha-computador'
+);
 const resultadoElemento = document.getElementById('resultado');
 
 const IMAGEM_PADRAO_SRC = './assets/img/jokenpo/jokenpo.jpg';
@@ -22,7 +24,7 @@ const TESOURA = '3';
 const escolhaString = Object.freeze({
     1: 'Pedra',
     2: 'Papel',
-    3: 'Tesoura',
+    3: 'Tesoura'
 });
 
 function mudarImagem(opcao, imgElemento) {

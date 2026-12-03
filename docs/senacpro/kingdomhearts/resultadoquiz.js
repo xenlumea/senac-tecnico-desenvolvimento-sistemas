@@ -14,7 +14,7 @@ function exibeResultado() {
         q7: false,
         q8: false,
         q9: false,
-        q10: false,
+        q10: false
     };
 
     let pontos = 0;
@@ -50,7 +50,8 @@ function enviarContato(e) {
     e.preventDefault();
     btnEnviar.disabled = true;
 
-    formRodape.innerHTML = '<p class="bg-success text-light fs-5 m-1 py-1 w-100">Informações enviadas com sucesso!</p>';
+    formRodape.innerHTML =
+        '<p class="bg-success text-light fs-5 m-1 py-1 w-100">Informações enviadas com sucesso!</p>';
 }
 
 btnEnviar.addEventListener('click', enviarContato);

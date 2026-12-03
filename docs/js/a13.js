@@ -5,7 +5,8 @@ const inputNumero1 = document.getElementById('numero1');
 const inputNumero2 = document.getElementById('numero2');
 
 function calcular() {
-    const media = (parseFloat(inputNumero1.value) + parseFloat(inputNumero2.value)) / 2;
+    const media =
+        (parseFloat(inputNumero1.value) + parseFloat(inputNumero2.value)) / 2;
     resultadoMedia.innerText = media.toFixed(2);
 
     if (media < 6) {

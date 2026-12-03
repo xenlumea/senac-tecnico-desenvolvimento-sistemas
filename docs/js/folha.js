@@ -12,14 +12,20 @@ const inputNumeroDependentes = document.getElementById('numero-dependentes');
 
 // COMPROVANTES PROVENTOS
 const identificacao = document.getElementById('identificacao');
-const resultadoSalarioBruto = document.getElementById('resultado-salario-bruto');
-const resultadoSalarioFamilia = document.getElementById('resultado-salario-familia');
+const resultadoSalarioBruto = document.getElementById(
+    'resultado-salario-bruto'
+);
+const resultadoSalarioFamilia = document.getElementById(
+    'resultado-salario-familia'
+);
 const resultadoHorasExtras = document.getElementById('resultado-horas-extras');
 const resultadoProventos = document.getElementById('resultado-proventos');
 
 // COMPROVANTES DESCONTOS
 const resultadoFaltas = document.getElementById('resultado-faltas');
-const resultadoPensaoAlimenticia = document.getElementById('resultado-pensao-alimenticia');
+const resultadoPensaoAlimenticia = document.getElementById(
+    'resultado-pensao-alimenticia'
+);
 const resultadoINSS = document.getElementById('resultado-inss');
 const resultadoDescontos = document.getElementById('resultado-descontos');
 
@@ -52,13 +58,15 @@ function calcularSalario() {
     const salarioPorHora = proventoSalarioBruto / 200;
 
     // INICIO PROVENTOS
-    const proventoHorasExtras = salarioPorHora * parseInt(inputHorasExtras.value);
+    const proventoHorasExtras =
+        salarioPorHora * parseInt(inputHorasExtras.value);
 
     let proventoSalarioFamilia = 0.0;
     if (proventoSalarioBruto <= LIMITE_SALARIO_FAMILIA) {
         proventoSalarioFamilia = 65.0 * parseInt(inputNumeroDependentes.value);
     }
-    const totalProventos = proventoSalarioBruto + proventoSalarioFamilia + proventoHorasExtras;
+    const totalProventos =
+        proventoSalarioBruto + proventoSalarioFamilia + proventoHorasExtras;
     // FIM PROVENTOS
 
     // INICIO DESCONTOS
@@ -81,7 +89,8 @@ function calcularSalario() {
         descontoINSS = (12.0 / 100) * proventoSalarioBruto;
     }
 
-    const totalDescontos = descontoFaltas + descontoPensaoAlimenticia + descontoINSS;
+    const totalDescontos =
+        descontoFaltas + descontoPensaoAlimenticia + descontoINSS;
     // FIM DESCONTOS
 
     const salarioLiquido = totalProventos - totalDescontos;

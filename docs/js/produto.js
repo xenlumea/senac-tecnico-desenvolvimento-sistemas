@@ -35,8 +35,14 @@ function calcular() {
         mensagens.push('Produto de Limpeza do Setor A');
     }
 
-    if (precoUnitario > 10 && (tipoProdutoSelect.value === ALIMENTO || tipoProdutoSelect.value === BEBIDA)) {
-        mensagens.push('Produto custa mais de 10 reais de Bebidas ou Alimentos.');
+    if (
+        precoUnitario > 10 &&
+        (tipoProdutoSelect.value === ALIMENTO ||
+            tipoProdutoSelect.value === BEBIDA)
+    ) {
+        mensagens.push(
+            'Produto custa mais de 10 reais de Bebidas ou Alimentos.'
+        );
     }
 
     if (precoUnitario >= 10 && precoUnitario <= 30) {
@@ -62,7 +68,14 @@ function calcular() {
     mensagens.forEach((mensagem) => {
         const li = document.createElement('li');
         li.style.listStylePosition = 'inside'; // MOVE OS BULLETS PARA DENTRO DO ELEMENTO JUNTO COM O TEXTO PARA MELHOR ESTILIZAÇÃO, ASSIM NÃO FICAM FORA DA BORDA APLICADA
-        li.classList.add('border', 'border-dark', 'bg-white', 'px-2', 'py-1', 'my-1');
+        li.classList.add(
+            'border',
+            'border-dark',
+            'bg-white',
+            'px-2',
+            'py-1',
+            'my-1'
+        );
         li.textContent = mensagem;
         ul.append(li);
     });

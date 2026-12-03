@@ -3,7 +3,7 @@ const mensagemDiv = document.getElementById('mensagem');
 const btnConfirmar = document.getElementById('confirmar-alternativa');
 const pontuacaoSpan = document.getElementById('total-pontos');
 
-const OPCAO_CORRETA = 'axel'
+const OPCAO_CORRETA = 'axel';
 
 function salvarResultadosLocalStorage(obj) {
     localStorage.setItem('@senacpro_questoes', JSON.stringify(obj));
@@ -23,7 +23,7 @@ function pegarResuldadosLocalStorage() {
             q7: false,
             q8: false,
             q9: false,
-            q10: false,
+            q10: false
         };
 
         salvarResultadosLocalStorage(resultados);
@@ -46,7 +46,8 @@ function calculaPontuacao() {
 }
 
 function jogadorErrou() {
-    mensagemDiv.innerHTML = '<p class="bg-danger text-light fs-5">VOCÊ ERROU!</p>';
+    mensagemDiv.innerHTML =
+        '<p class="bg-danger text-light fs-5">VOCÊ ERROU!</p>';
     mensagemDiv.style.display = 'block';
 
     const resultados = pegarResuldadosLocalStorage();
@@ -55,7 +56,8 @@ function jogadorErrou() {
 }
 
 function jogadorAcertou() {
-    mensagemDiv.innerHTML = '<p class="bg-success text-light fs-5">VOCÊ ACERTOU!</p>';
+    mensagemDiv.innerHTML =
+        '<p class="bg-success text-light fs-5">VOCÊ ACERTOU!</p>';
     mensagemDiv.style.display = 'block';
 
     const resultados = pegarResuldadosLocalStorage();
@@ -64,7 +66,9 @@ function jogadorAcertou() {
 }
 
 function jogar() {
-    const opcaoEscolhida = document.querySelector('input[type=radio]:checked').value;
+    const opcaoEscolhida = document.querySelector(
+        'input[type=radio]:checked'
+    ).value;
 
     if (opcaoEscolhida == null) {
         return;
@@ -109,7 +113,10 @@ function revelaOpcoes() {
 calculaPontuacao();
 
 alternativasLabels.forEach((elemento) =>
-    elemento.children[0].addEventListener('change', adicionaSelecionadoCSSNoLabel)
+    elemento.children[0].addEventListener(
+        'change',
+        adicionaSelecionadoCSSNoLabel
+    )
 );
 
 btnConfirmar.addEventListener('click', jogar);

@@ -39,7 +39,7 @@ function gerarOpcaoComputador() {
 const escolhaString = Object.freeze({
     1: 'Pedra',
     2: 'Papel',
-    3: 'Tesoura',
+    3: 'Tesoura'
 });
 
 function jogar(opcaoJogador) {

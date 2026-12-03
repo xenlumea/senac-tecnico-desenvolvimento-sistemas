@@ -5,7 +5,9 @@ const radiosContainer = document.getElementById('radios');
 /* ENTRADAS */
 const inputPrecoProduto = document.getElementById('preco-produto');
 const inputQuantidade = document.getElementById('quantidade-produto');
-const inputPorcentagemDesconto = document.getElementById('porcentagem-desconto');
+const inputPorcentagemDesconto = document.getElementById(
+    'porcentagem-desconto'
+);
 
 /* SAÍDAS */
 const valorBruto = document.getElementById('valor-bruto');
@@ -24,17 +26,23 @@ const SRC_IMG_QUITANDA = './assets/img/produtos/quitanda.jpg';
 const SRC_IMG_TORTA = './assets/img/produtos/torta.jpg';
 
 /*FORMATADOR  */
-const formatarMoeda = new Intl.NumberFormat('pt-br', { currency: 'BRL', style: 'currency' }).format;
+const formatarMoeda = new Intl.NumberFormat('pt-br', {
+    currency: 'BRL',
+    style: 'currency'
+}).format;
 
 function calcular() {
-    const produtoEscolhido = document.querySelector('input[name=produto]:checked');
+    const produtoEscolhido = document.querySelector(
+        'input[name=produto]:checked'
+    );
 
     const precoProduto = parseFloat(inputPrecoProduto.value);
     const quantidade = parseInt(inputQuantidade.value);
     const porcentagemDesconto = parseFloat(inputPorcentagemDesconto.value);
 
     const resultadoValorBruto = precoProduto * quantidade;
-    const resultadoValorDesconto = resultadoValorBruto * (porcentagemDesconto / 100);
+    const resultadoValorDesconto =
+        resultadoValorBruto * (porcentagemDesconto / 100);
     const resultadoValorLiquido = resultadoValorBruto - resultadoValorDesconto;
 
     if (produtoEscolhido.value === BOLO) {

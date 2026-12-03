@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
     <script src="./calculo.js" defer></script>
     <title>Cálculo</title>
 
@@ -34,7 +33,9 @@
     MARGIN QUEBRAVA O LAYOUT, PASSEI A USAR PADDING PARA DESCOLAR A DIV DO TOPO DA JANELA
 -->
     <div class="container bg-dark py-3 flex-grow-1 d-flex flex-column rounded-3 overflow-hidden" style="min-height: 0">
-        <h1 class="text-center text-light bg-secondary rounded-3">Cálculo</h1>
+        <h1 class="text-center text-light bg-secondary rounded-3">
+            Cálculo
+        </h1>
 
         <div class="form-text text-light fs-3 text-center">
             <label for="salario-bruto"> Digite o salário</label>
@@ -43,7 +44,9 @@
         <div class="input-group mb-3">
             <span class="input-group-text">R$</span>
             <input id="salario-bruto" type="text" class="form-control" value="0.00" />
-            <button type="button" class="btn btn-success" id="salvar">Salvar</button>
+            <button type="button" class="btn btn-success" id="salvar">
+                Salvar
+            </button>
         </div>
 
         <!-- Scrollable list container
@@ -55,38 +58,43 @@
             <div class="d-flex col gap-2 justify-content-evenly">
                 <div class="row">
                     <div class="input-group mb-3">
-                        <span class="input-group-text justify-content-center bg-success text-light">Soma: </span>
-                        <input disabled id="total-somado" type="text" class="form-control"
-                            style="background-color: lightgreen" value="-" />
+                        <span class="input-group-text justify-content-center bg-success text-light">Soma:
+                        </span>
+                        <input disabled id="total-somado" type="text" class="form-control" style="background-color: lightgreen" value="-" />
                     </div>
 
                     <div class="input-group mb-3">
-                        <span class="input-group-text justify-content-center bg-info">Média: </span>
-                        <input disabled id="media-calculada" type="text" class="form-control" value="-"
-                            style="background-color: lightblue" />
+                        <span class="input-group-text justify-content-center bg-info">Média:
+                        </span>
+                        <input disabled id="media-calculada" type="text" class="form-control" value="-" style="background-color: lightblue" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="input-group mb-3">
                         <span class="input-group-text justify-content-center bg-warning">Menor:</span>
-                        <input disabled id="menor" type="text" class="form-control" value="-"
-                            style="background-color: rgb(231, 231, 76)" />
+                        <input disabled id="menor" type="text" class="form-control" value="-" style="background-color: rgb(231, 231, 76)" />
                     </div>
 
                     <div class="input-group mb-3">
-                        <span class="input-group-text justify-content-center"
-                            style="background-color: rgb(228, 91, 91)">Maior:</span>
-                        <input disabled id="maior" type="text" class="form-control" value="-"
-                            style="background-color: lightcoral" />
+                        <span class="input-group-text justify-content-center" style="background-color: rgb(228, 91, 91)">Maior:</span>
+                        <input disabled id="maior" type="text" class="form-control" value="-" style="background-color: lightcoral" />
                     </div>
                 </div>
             </div>
 
             <div class="d-flex justify-content-evenly gap-3">
-                <button type="button" class="btn btn-success flex-grow-1" id="somar-total">Somar Total</button>
-                <button type="button" class="btn btn-info flex-grow-1" id="calcular-media">Calcular Média</button>
-                <button type="button" class="btn btn-warning flex-grow-1" id="btn-menor">Menor Salário</button>
-                <button type="button" class="btn btn-danger flex-grow-1" id="btn-maior">Maior Salário</button>
+                <button type="button" class="btn btn-success flex-grow-1" id="somar-total">
+                    Somar Total
+                </button>
+                <button type="button" class="btn btn-info flex-grow-1" id="calcular-media">
+                    Calcular Média
+                </button>
+                <button type="button" class="btn btn-warning flex-grow-1" id="btn-menor">
+                    Menor Salário
+                </button>
+                <button type="button" class="btn btn-danger flex-grow-1" id="btn-maior">
+                    Maior Salário
+                </button>
             </div>
         </div>
     </div>

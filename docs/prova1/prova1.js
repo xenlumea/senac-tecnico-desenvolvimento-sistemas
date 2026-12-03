@@ -5,7 +5,10 @@ const btnExecutar3 = document.getElementById('executar3');
 const btnExecutar4 = document.getElementById('executar4');
 const btnExecutar5 = document.getElementById('executar5');
 
-const formatadorBrasil = new Intl.NumberFormat('pt-br', { currency: 'BRL', style: 'currency' });
+const formatadorBrasil = new Intl.NumberFormat('pt-br', {
+    currency: 'BRL',
+    style: 'currency'
+});
 
 function executa1() {
     const resultado1 = document.getElementById('resultado1');
@@ -56,7 +59,7 @@ function executa4() {
 
 function executa5() {
     const resultado5 = document.getElementById('resultado5');
-    resultado5.textContent = "Resultado:"
+    resultado5.textContent = 'Resultado:';
 
     const nome = document.getElementById('nome').value.trim();
     const salario = parseFloat(document.getElementById('salario').value);
@@ -64,8 +67,6 @@ function executa5() {
     if (nome === '' || salario < 0 || isNaN(salario)) {
         return;
     }
-
-
 
     const salarioFormatado = formatadorBrasil.format(salario);
     const metadeSalarioFormatado = formatadorBrasil.format(salario / 2);
