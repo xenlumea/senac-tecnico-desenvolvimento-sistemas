@@ -2,10 +2,10 @@ a {
     text-align: center;
 }
 
-a img {
+#link-container a img {
     max-width: 100px;
 }
 
-a:hover {
+#link-container a:hover {
     color: #000;
 }

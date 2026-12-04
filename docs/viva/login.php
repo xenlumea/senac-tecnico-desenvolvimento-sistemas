@@ -3,8 +3,7 @@
 session_start();
 include('connect.php');
 
-if (empty($_POST['email']) ||  empty($_POST['senha'])) {
-
+if (empty($_POST['email']) || empty($_POST['senha'])) {
 
     header('Location: index.php');
     exit();

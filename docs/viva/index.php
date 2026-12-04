@@ -1,7 +1,6 @@
  <?php
     session_start();
     ?>
-
  <!doctype html>
  <html lang="pt-br">
 
@@ -16,9 +15,10 @@
      <title>Experiência Viva</title>
  </head>
 
- <body class="container min-vh-100 d-flex flex-column pt-3" style="background-color: lightblue;">
+ <body class="container min-vh-100 d-flex flex-column pt-3 bg-subtle-info ">
 
-     <main class="container flex-grow-1 d-flex flex-column  align-items-center justify-content-center rounded-4">
+     <main
+         class="container my-auto d-flex flex-column  align-items-center justify-content-center rounded-4 bg-white w-fit ">
 
          <div style="max-width: 300px" class="mx-auto">
              <img src="./assets/img/logo/logo600px.jpg" class="img-fluid rounded-circle" />
@@ -33,19 +33,20 @@
                  </div>');
                 }
                 unset($_SESSION['nao_autenticado']);
+
                 ?>
          </div>
 
          <form action="login.php" method="post" style="min-width: 600px"
              class="p-4 d-flex flex-column gap-4  rounded-4">
 
-             <div style="background-color: antiquewhite" class="py-3 px-2 rounded-5">
+             <div class="py-3 px-2 rounded-5 bg-subtle-info ">
                  <label for="email" class="form-label fw-bold">Email: </label>
                  <input autofocus type="email" class="form-control" id="email" name="email"
                      placeholder="Digite seu email: email@exemplo.com" />
              </div>
 
-             <div style="background-color: antiquewhite" class="py-3 px-2  rounded-5">
+             <div class="py-3 px-2  rounded-5 bg-subtle-info ">
                  <label for="senha" class="form-label fw-bold">Senha: </label>
                  <input type="password" class="form-control" id="senha" name="senha" placeholder="Digite sua senha" />
              </div>
