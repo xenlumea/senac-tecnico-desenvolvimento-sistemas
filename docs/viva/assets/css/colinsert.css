@@ -1,0 +1,9 @@
+input,
+select {
+    width: 250px;
+}
+
+label {
+    width: 80px;
+    text-align: right;
+}

@@ -7,7 +7,6 @@ if ($local === 'localhost') {
     $con = new mysqli('108.179.192.85', '', '', '');
 }
 
-
 if (!$con) {
     die(mysqli_error($con));
 }
