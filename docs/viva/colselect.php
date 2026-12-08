@@ -24,7 +24,7 @@ if (isset($_POST['submit'])) {
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
     </script>
     <link rel="stylesheet" href="./assets/css/menu.css">
-    <title>Menu - Experiência Viva</title>
+    <title>Colaborador - Experiência Viva</title>
 </head>
 
 <body class=" container min-vh-100 d-flex flex-column   bg-subtle-info py-5 ">
@@ -76,9 +76,6 @@ if (isset($_POST['submit'])) {
                 </thead>
 
                 <tbody>
-
-
-
 
                     <?php
                     $result = mysqli_query($con, $sql);
