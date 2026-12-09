@@ -13,22 +13,49 @@ $nome = $row['nome'];
 $email = $row['email'];
 $master = $row['master'];
 
+
+$erros_array = [];
 if (isset($_POST['submit'])) {
 
     $nome = $_POST['nome'];
     $email = $_POST['email'];
     $master = $_POST['master'];
     // REGRAS DE VALIDAÇÃO
+    // validações  extra inicio
 
+    if (trim($nome) == "") {
+        $erros_array[] = "O campo nome não pode estar vazio!";
+    }
 
-    // ATUALIZAÇÃO NO BANCO
-    $sql = "update colaborador set nome = '$nome', email = '$email', master = '$master' where id = '$id';";
+    $trimmed_email = trim($email);
+    if ($trimmed_email == "") {
+        $erros_array[] = "O campo email não pode estar vazio!";
+    }
 
-    $result = mysqli_query($con, $sql);
-    if ($result) {
-        header('Location: colselect.php');
-    } else {
-        die($con);
+    $sql_id_email = "select id, email from colaborador where email = '$trimmed_email'";
+    $result_id_email = mysqli_query($con, $sql_id_email);
+
+    if (mysqli_num_rows($result_id_email) > 0) {
+        $row = mysqli_fetch_assoc($result_id_email);
+        $email_result =  $row['email'];
+        $id_result =  $row['id'];
+
+        if ($id_result != $id) {
+            $erros_array[] = "O email $email_result já está cadastrado em outro usuário!";
+        }
+    }
+    // validações  extra fim
+
+    if (count($erros_array) == 0) {
+        // ATUALIZAÇÃO NO BANCO
+        $sql = "update colaborador set nome = '$nome', email = '$email', master = '$master' where id = '$id';";
+
+        $result = mysqli_query($con, $sql);
+        if ($result) {
+            //   header('Location: colselect.php');
+        } else {
+            die($con);
+        }
     }
 }
 
@@ -54,7 +81,7 @@ if (isset($_POST['submit'])) {
     </header>
 
     <main>
-        <div class="p-5 my-4 bg-white  border border-2 rounded-5 border-black ">
+        <div class="p-5 my-4 bg-white  border border-2 rounded-5 border-black  d-flex flex-column align-items-center">
 
             <form method="post">
                 <div class="d-flex flex-column gap-5 align-items-center  ">
@@ -109,6 +136,18 @@ if (isset($_POST['submit'])) {
                     </div>
                 </div>
             </form>
+
+            <?php
+
+            if (count($erros_array) != 0) {
+
+                foreach ($erros_array as $erro) {
+                    echo "<p class='p-3 my-3 fg-white bg-danger'>$erro</p>";
+                }
+                $erros_array = [];
+            }
+            ?>
+
 
         </div>
 

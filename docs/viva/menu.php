@@ -35,7 +35,7 @@ include('verifica_login.php');
                     <div class="p-2"> Colaborador </div>
                 </a>
 
-                <a href="" class="border border-2  rounded-5 p-5 bg-white ">
+                <a href="./locselect.php" class="border border-2  rounded-5 p-5 bg-white ">
                     <img class="  img-fluid" src="./assets/img/icons/local.png">
                     <div class="p-2"> Local </div>
                 </a>

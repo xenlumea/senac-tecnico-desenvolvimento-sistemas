@@ -5,24 +5,31 @@ include('connect.php');
 
 $id = $_GET['deleteid'];
 
-$sql = "select * from colaborador where id = $id";
+$sql = "select * from colaborador where id = '$id'";
 $result = mysqli_query($con, $sql);
 $row = mysqli_fetch_assoc($result);
-
 $nome = $row['nome'];
 $email = $row['email'];
 $master = $row['master'];
 
-if (isset($_POST['submit'])) {
+if (isset($_POST['segunda-etapa-exclusao'], $_POST["opcao-exclusao"])) {
 
-    // GRAVANDO NO BANCO
-    $sql = "delete from colaborador where id = $id;";
+    $opcao_exclusao = $_POST["opcao-exclusao"];
 
-    $result = mysqli_query($con, $sql);
-    if ($result) {
-        header('Location: colselect.php');
+    if ($opcao_exclusao == "N") {
+        header("location: coldelete.php?deleteid=$id");
+        exit();
     } else {
-        die($con);
+        // APAGANDO DO BANCO
+        $sql = "delete from colaborador where id = $id;";
+
+        $result = mysqli_query($con, $sql);
+        if ($result) {
+            header('Location: colselect.php');
+            exit();
+        } else {
+            die($con);
+        }
     }
 }
 
@@ -37,8 +44,8 @@ if (isset($_POST['submit'])) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
     </script>
-    <link rel="stylesheet" href="./assets/css/colinsert.css">
-    <title>Alterar</title>
+    <link rel="stylesheet" href="./assets/css/coldelete.css">
+    <title>Excluir</title>
 </head>
 
 <body class=" container min-vh-100 d-flex flex-column   bg-subtle-info py-5 ">
@@ -54,34 +61,34 @@ if (isset($_POST['submit'])) {
                 <div class="d-flex flex-column gap-5 align-items-center  ">
                     <div class="row g-3 align-items-center">
                         <div class="col-auto ">
-                            <label for="nome" class="col-form-label ">NOME: </label>
+                            <label for="nome" class="label-customizado col-form-label">NOME: </label>
                         </div>
                         <div class="col-auto">
-                            <input readonly type="text" id="nome" name="nome" class="form-control" value="<?php echo $nome ?>">
-                        </div>
-                    </div>
-
-                    <div class="row g-3 align-items-center">
-                        <div class="col-auto">
-                            <label for="email" class="col-form-label">EMAIL: </label>
-                        </div>
-                        <div class="col-auto">
-                            <input readonly type="email" id="email" name="email" class="form-control" value="<?php echo $email ?>">
+                            <input readonly type="text" id="nome" name="nome" class="input-customizado form-control" value="<?php echo $nome ?>">
                         </div>
                     </div>
 
                     <div class="row g-3 align-items-center">
                         <div class="col-auto">
-                            <label for="senha" class="col-form-label">SENHA: </label>
+                            <label for="email" class="label-customizado col-form-label">EMAIL: </label>
                         </div>
                         <div class="col-auto">
-                            <input readonly type="password" id="senha" class="form-control">
+                            <input readonly type="email" id="email" name="email" class="input-customizado form-control" value="<?php echo $email ?>">
                         </div>
                     </div>
 
                     <div class="row g-3 align-items-center">
                         <div class="col-auto">
-                            <label for="opcao" class="col-form-label">MASTER: </label>
+                            <label for="senha" class="label-customizado col-form-label">SENHA: </label>
+                        </div>
+                        <div class="col-auto">
+                            <input readonly type="password" id="senha" class="input-customizado form-control">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="master" class="label-customizado col-form-label">MASTER: </label>
                         </div>
                         <div class="col-auto">
                             <select class="form-control" id="master" name="master" disabled>
@@ -97,10 +104,34 @@ if (isset($_POST['submit'])) {
                             </select>
                         </div>
                     </div>
-                    <div>
-                        <button class="largura-botao btn-solid theme-danger" type="submit" name="submit">Excluir</button>
-                        <a class="largura-botao btn-solid theme-warning" href="./colselect.php">Voltar</a>
-                    </div>
+
+                    <?php if (isset($_POST['primeira-etapa-exclusao'])): ?>
+
+                        <div class="border border-danger border-5 d-flex flex-column align-items-center">
+                            <p class='p-3 mb-3 fg-white bg-danger'>Tem certeza que deseja excluir?</p>
+
+                            <div class="form-field p-3 w-fit">
+                                <input class="radio" name="opcao-exclusao" type="radio" id="opcao-exclusao-sim" value="S" />
+                                <label for="opcao-exclusao-sim">Sim</label>
+                            </div>
+                            <div class="form-field p-3">
+                                <input class="radio" name="opcao-exclusao" type="radio" id="opcao-exclusao-nao" value="N" checked />
+                                <label for="opcao-exclusao-nao">Não</label>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="largura-botao btn-solid theme-danger" type="submit" name="segunda-etapa-exclusao">Confirmar</button>
+                        </div>
+                    <?php else: ?>
+
+                        <div>
+                            <button class="largura-botao btn-solid theme-danger" type="submit" name="primeira-etapa-exclusao">Excluir</button>
+                            <a class="largura-botao btn-solid theme-warning" href="./colselect.php">Voltar</a>
+                        </div>
+
+                    <?php endif; ?>
+
+
                 </div>
             </form>
 

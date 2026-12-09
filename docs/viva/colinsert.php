@@ -3,7 +3,7 @@
 include('verifica_login.php');
 include('connect.php');
 
-
+$erros_array = [];
 if (isset($_POST['submit'])) {
 
     $nome = $_POST['nome'];
@@ -12,14 +12,14 @@ if (isset($_POST['submit'])) {
 
     // REGRAS DE VALIDAÇÃO
     // validações  extra inicio
-    $erros_array = [];
+
     if (trim($nome) == "") {
-        array_push($erros_array, "O campo nome não pode estar vazio!");
+        $erros_array[] = "O campo nome não pode estar vazio!";
     }
 
     $trimmed_email = trim($email);
     if ($trimmed_email == "") {
-        array_push($erros_array, "O campo email não pode estar vazio!");
+        $erros_array[] = "O campo email não pode estar vazio!";
     }
 
     $sql_email = "select email from colaborador where email = '$trimmed_email'";
@@ -27,25 +27,19 @@ if (isset($_POST['submit'])) {
 
     if (mysqli_num_rows($result_email) > 0) {
         $row = mysqli_fetch_assoc($result_email);
-        array_push($erros_array, "O email {$row['email']} já está cadastrado!");
-    }
-
-    if (count($erros_array) > 0) {
-        $_SESSION['erros'] = $erros_array;
-        header('Location: colinsert.php');
-        exit();
+        $erros_array[] = "O email {$row['email']} já está cadastrado!";
     }
     // validações  extra fim
+    if (count($erros_array) == 0) {
+        // GRAVANDO NO BANCO
+        $sql = "insert into colaborador (nome, email, master) values ('$nome','$email','$master')";
+        $result = mysqli_query($con, $sql);
 
-
-    // GRAVANDO NO BANCO
-    $sql = "insert into colaborador (nome, email, master) values ('$nome','$email','$master')";
-    $result = mysqli_query($con, $sql);
-
-    if ($result) {
-        header('Location: colselect.php');
-    } else {
-        die($con);
+        if ($result) {
+            header('Location: colselect.php');
+        } else {
+            die($con);
+        }
     }
 }
 ?>
@@ -124,12 +118,12 @@ if (isset($_POST['submit'])) {
 
             <?php
 
-            if (isset($_SESSION['erros'])) {
-                $erros_array = $_SESSION['erros'];
+            if (count($erros_array) != 0) {
+
                 foreach ($erros_array as $erro) {
                     echo "<p class='p-3 my-3 fg-white bg-danger'>$erro</p>";
                 }
-                unset($_SESSION['erros']);
+                $erros_array = [];
             }
             ?>
 
