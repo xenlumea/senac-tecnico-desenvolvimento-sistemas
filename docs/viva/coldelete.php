@@ -1,0 +1,113 @@
+<?php
+
+include('verifica_login.php');
+include('connect.php');
+
+$id = $_GET['deleteid'];
+
+$sql = "select * from colaborador where id = $id";
+$result = mysqli_query($con, $sql);
+$row = mysqli_fetch_assoc($result);
+
+$nome = $row['nome'];
+$email = $row['email'];
+$master = $row['master'];
+
+if (isset($_POST['submit'])) {
+
+    // GRAVANDO NO BANCO
+    $sql = "delete from colaborador where id = $id;";
+
+    $result = mysqli_query($con, $sql);
+    if ($result) {
+        header('Location: colselect.php');
+    } else {
+        die($con);
+    }
+}
+
+?>
+
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
+    </script>
+    <link rel="stylesheet" href="./assets/css/colinsert.css">
+    <title>Alterar</title>
+</head>
+
+<body class=" container min-vh-100 d-flex flex-column   bg-subtle-info py-5 ">
+
+    <header class="d-flex align-items-center justify-content-around p-5 mb-5 bg-white  border border-2 rounded-5 border-black ">
+        <h2 class="text-center">Excluir usuário</h2>
+    </header>
+
+    <main>
+        <div class="p-5 my-4 bg-white  border border-2 rounded-5 border-black ">
+
+            <form method="post">
+                <div class="d-flex flex-column gap-5 align-items-center  ">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto ">
+                            <label for="nome" class="col-form-label ">NOME: </label>
+                        </div>
+                        <div class="col-auto">
+                            <input readonly type="text" id="nome" name="nome" class="form-control" value="<?php echo $nome ?>">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="email" class="col-form-label">EMAIL: </label>
+                        </div>
+                        <div class="col-auto">
+                            <input readonly type="email" id="email" name="email" class="form-control" value="<?php echo $email ?>">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="senha" class="col-form-label">SENHA: </label>
+                        </div>
+                        <div class="col-auto">
+                            <input readonly type="password" id="senha" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="opcao" class="col-form-label">MASTER: </label>
+                        </div>
+                        <div class="col-auto">
+                            <select class="form-control" id="master" name="master" disabled>
+
+                                <option <?php if ($master == "S") {
+                                            echo "selected";
+                                        } ?> value="S">SIM</option>
+
+                                <option <?php if ($master == "N") {
+                                            echo "selected";
+                                        } ?> value="N">NÃO</option>
+
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="largura-botao btn-solid theme-danger" type="submit" name="submit">Excluir</button>
+                        <a class="largura-botao btn-solid theme-warning" href="./colselect.php">Voltar</a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

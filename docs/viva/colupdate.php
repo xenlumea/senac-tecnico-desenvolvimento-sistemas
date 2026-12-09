@@ -5,7 +5,7 @@ include('connect.php');
 
 $id = $_GET['updateid'];
 
-$sql = "select * from colaborador where id = '$id'";
+$sql = "select * from colaborador where id = $id";
 $result = mysqli_query($con, $sql);
 $row = mysqli_fetch_assoc($result);
 
@@ -21,8 +21,9 @@ if (isset($_POST['submit'])) {
     // REGRAS DE VALIDAÇÃO
 
 
-    // GRAVANDO NO BANCO
-    $sql = "insert into colaborador (nome, email, master) values ('$nome','$email','$master')";
+    // ATUALIZAÇÃO NO BANCO
+    $sql = "update colaborador set nome = '$nome', email = '$email', master = '$master' where id = '$id';";
+
     $result = mysqli_query($con, $sql);
     if ($result) {
         header('Location: colselect.php');
@@ -90,14 +91,21 @@ if (isset($_POST['submit'])) {
                         </div>
                         <div class="col-auto">
                             <select class="form-control" id="master" name="master">
-                                <option value="S">SIM</option>
-                                <option selected value="N">NÃO</option>
+
+                                <option <?php if ($master == "S") {
+                                            echo "selected";
+                                        } ?> value="S">SIM</option>
+
+                                <option <?php if ($master == "N") {
+                                            echo "selected";
+                                        } ?> value="N">NÃO</option>
+
                             </select>
                         </div>
                     </div>
                     <div>
-                        <a class="largura-botao btn-solid theme-success" href="./colselect.php">Voltar</a>
                         <button class="largura-botao btn-solid theme-success" type="submit" name="submit">Atualizar</button>
+                        <a class="largura-botao btn-solid theme-warning" href="./colselect.php">Voltar</a>
                     </div>
                 </div>
             </form>

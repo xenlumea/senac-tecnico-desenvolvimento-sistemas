@@ -38,7 +38,6 @@ if (isset($_POST['submit'])) {
     // validações  extra fim
 
 
-
     // GRAVANDO NO BANCO
     $sql = "insert into colaborador (nome, email, master) values ('$nome','$email','$master')";
     $result = mysqli_query($con, $sql);
@@ -116,8 +115,9 @@ if (isset($_POST['submit'])) {
                         </div>
                     </div>
                     <div>
-                        <a class="largura-botao btn-solid theme-success" href="./colselect.php">Voltar</a>
-                        <button class="largura-botao btn-solid theme-success" type="submit" name="submit">Adicionar</button>
+                        <button class="largura-botao btn-solid theme-success" type="submit" name="submit">Cadastrar</button>
+                        <a class="largura-botao btn-solid theme-warning" href="./colselect.php">Voltar</a>
+
                     </div>
                 </div>
             </form>
