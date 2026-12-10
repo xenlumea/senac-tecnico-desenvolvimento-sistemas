@@ -52,7 +52,8 @@ if (isset($_POST['submit'])) {
 
         $result = mysqli_query($con, $sql);
         if ($result) {
-            //   header('Location: colselect.php');
+            header('Location: colselect.php');
+            exit();
         } else {
             die($con);
         }

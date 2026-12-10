@@ -105,6 +105,7 @@ if (isset($_POST['segunda-etapa-exclusao'], $_POST["opcao-exclusao"])) {
                         </div>
                     </div>
 
+                    <!-- AJUDA COM IA  -->
                     <?php if (isset($_POST['primeira-etapa-exclusao'])): ?>
 
                         <div class="border border-danger border-5 d-flex flex-column align-items-center">
