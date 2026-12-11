@@ -45,7 +45,7 @@ include('verifica_login.php');
                     <div class="p-2"> Atividade </div>
                 </a>
 
-                <a href="" class="border border-2  rounded-5 p-5 bg-white ">
+                <a href="./parselect.php" class="border border-2  rounded-5 p-5 bg-white ">
                     <img class="  img-fluid" src="./assets/img/icons/pessoas.png">
                     <div class="p-2"> Participante </div>
                 </a>
