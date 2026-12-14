@@ -4,14 +4,23 @@ include('verifica_login.php');
 include('connect.php');
 $sql = 'select * from Participante order by nome;';
 $pesq = '';
+$sexo = "";
+$data_nascimento = "";
 if (isset($_POST['submit'])) {
+
     $pesq = $_POST['pesq'];
-    $sql = "select * from Participante where
-    nome like '%$pesq%' or
-    contato like '%$pesq%' or
-    datanascimento like '%$pesq%' or
-    sexo like '%$pesq%'
-    order by nome;";
+    $data_nascimento = $_POST["data-nascimento"];
+    $sexo = $_POST["sexo"];
+
+    $sql = "select * from participante where
+    (nome like '%$pesq%' OR contato like '%$pesq%')  AND
+    sexo like '%$sexo%' ";
+
+    if (!empty($data_nascimento)) {
+        $sql .= " AND datanascimento ='$data_nascimento' ";
+    }
+
+    $sql .= " order by nome ";
 }
 
 ?>
@@ -25,7 +34,7 @@ if (isset($_POST['submit'])) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
     </script>
-    <link rel="stylesheet" href="./assets/css/menu.css">
+
     <title>Participante - Experiência Viva</title>
 </head>
 
@@ -44,47 +53,42 @@ if (isset($_POST['submit'])) {
     </header>
 
     <main>
-        <div class="d-flex align-items-center justify-content-around p-5 my-4 bg-white  border border-2 rounded-5 border-black ">
-            <form method="post" class="d-flex w-50 p-0 m-0">
-                <div class="input-group ">
-                    <label for="pesq" class="input-group-text">
-                        <img src="./assets/img/icons/search.svg" alt="Icone Lupa">
-                    </label>
 
-                    <input type="text" class="form-control" id="pesq" name="pesq" value="<?php echo $pesq; ?>" placeholder="Pesquisa parcial" />
+        <div class="d-flex align-items-center  p-5 my-4 bg-white  border border-2 rounded-5 border-black gap-5">
+
+            <form method="post" class=" row w-100 p-0 m-0 align-items-center  ">
+                <div class="col-6">
+                    <div class="input-group  ">
+                        <label for="pesq" class="input-group-text">
+                            <img src="./assets/img/icons/search.svg" alt="Icone Lupa">
+                        </label>
+
+                        <input type="text" class="form-control" id="pesq" name="pesq" value="<?php echo $pesq; ?>" placeholder="Pesquisa parcial" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-field ">
+                        <input type="date" max="9999-12-31" name="data-nascimento" id="data-nascimento" class="form-control" value="<?php echo $data_nascimento; ?>">
+                    </div>
                 </div>
 
-                <button class="m-1  btn-solid theme-success" type="submit" name="submit">Consultar</button>
-            </form>
+                <div class="col">
+                    <div class="form-field ">
+                        <select class="form-control" name="sexo">
+                            <option <?php if (($sexo == "M" || $sexo == "F") == false)
+                                        echo "selected" ?> value="">TODOS</option>
+                            <option <?php if ($sexo == "M")
+                                        echo "selected" ?> value="M">MASCULINO</option>
+                            <option <?php if ($sexo == "F")
+                                        echo "selected" ?> value="F">FEMININO</option>
 
-            <a class="m-1  btn-solid theme-primary" href="./parinsert.php">Incluir</a>
-
-            <a class="m-1  btn-solid theme-warning" href="./parselect.php">Limpar</a>
-        </div>
-
-
-        <div class="d-flex align-items-center justify-content-around p-5 my-4 bg-white  border border-2 rounded-5 border-black ">
-            <form method="post" class="d-flex w-50 p-0 m-0">
-                <div class="input-group ">
-                    <label for="pesq" class="input-group-text">
-                        <img src="./assets/img/icons/search.svg" alt="Icone Lupa">
-                    </label>
-
-                    <input type="text" class="form-control" id="pesq" name="pesq" value="<?php echo $pesq; ?>" placeholder="Pesquisa parcial" />
+                        </select>
+                    </div>
                 </div>
 
-                <div>
-                    <input type="date" name="" id="">
+                <div class="col">
+                    <button class="m-1  btn-solid theme-success" type="submit" name="submit">Consultar</button>
                 </div>
-                <div>
-                    <select name="" id="">
-                        <option selected value="">TODOS</option>
-                        <option value="">MASCULINO</option>
-                        <option value="">FEMININO</option>
-                    </select>
-                </div>
-
-                <button class="m-1  btn-solid theme-success" type="submit" name="submit">Consultar</button>
             </form>
 
             <a class="m-1  btn-solid theme-primary" href="./parinsert.php">Incluir</a>

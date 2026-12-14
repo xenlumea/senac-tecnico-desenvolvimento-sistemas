@@ -109,7 +109,7 @@ if (isset($_POST['submit'])) {
                             <label for="data-nascimento" class="col-form-label">DATA DE NASCIMENTO:</label>
                         </div>
                         <div class="col-auto">
-                            <input value="" type="date" id="data-nascimento" name="data-nascimento" class="form-control">
+                            <input value="" type="date" max="9999-12-31" id="data-nascimento" name="data-nascimento" class="form-control">
                         </div>
                     </div>
 
@@ -125,7 +125,6 @@ if (isset($_POST['submit'])) {
                             </select>
                         </div>
                     </div>
-
 
                 </div>
                 <div>
