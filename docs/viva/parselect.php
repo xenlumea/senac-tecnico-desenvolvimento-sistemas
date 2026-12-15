@@ -6,6 +6,7 @@ $sql = 'select * from Participante order by nome;';
 $pesq = '';
 $sexo = "";
 $data_nascimento = "";
+
 if (isset($_POST['submit'])) {
 
     $pesq = $_POST['pesq'];
@@ -115,6 +116,7 @@ if (isset($_POST['submit'])) {
 
                     <?php
                     $result = mysqli_query($con, $sql);
+
                     if ($result) {
 
                         while ($row = mysqli_fetch_assoc($result)) {

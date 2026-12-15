@@ -40,8 +40,8 @@ include('verifica_login.php');
                     <div class="p-2"> Local </div>
                 </a>
 
-                <a href="" class="border border-2  rounded-5 p-5 bg-white ">
-                    <img class="  img-fluid" src="./assets/img/icons/atividades.png">
+                <a href="./atiselect.php" class="border border-2  rounded-5 p-5 bg-white ">
+                    <img class="img-fluid" src="./assets/img/icons/atividades.png">
                     <div class="p-2"> Atividade </div>
                 </a>
 
