@@ -3,7 +3,7 @@
 include('verifica_login.php');
 include('connect.php');
 $sql = 'SELECT a.id, a.nome, a.data, a.capacidade, a.idlocal, l.nome as local FROM atividade a INNER JOIN LOCAL l ON l.id = a.idlocal order by nome;';
-$pesq = '';
+$pesq =  '';
 $data = '';
 
 if (isset($_POST['submit'])) {
@@ -11,14 +11,19 @@ if (isset($_POST['submit'])) {
     $pesq = $_POST['pesq'];
     $data = $_POST['data'];
 
-    $sql = "SELECT a.id, a.nome, a.data, a.capacidade, a.idlocal, l.nome as local FROM atividade a INNER JOIN LOCAL l ON l.id = a.idlocal where (a.nome like '%$pesq%' or l.nome like '%$pesq%') ";
+    $pesq_escapado =  mysqli_real_escape_string($con, $pesq);
+    $data_escapado =  mysqli_real_escape_string($con, $data);
+
+    $sql = "SELECT a.id, a.nome, a.data, a.capacidade, a.idlocal, l.nome as local FROM atividade a INNER JOIN LOCAL l ON l.id = a.idlocal where (a.nome like '%$pesq_escapado%' or l.nome like '%$pesq_escapado%') ";
 
     if (!empty($data)) {
-        $sql .= " AND data ='$data' ";
+        $sql .= " AND data ='$data_escapado' ";
     }
 
     $sql .= " order by nome ";
 }
+
+
 
 ?>
 
@@ -106,12 +111,16 @@ if (isset($_POST['submit'])) {
                             $data = date_create($row['data']);
                             $data_formatada = date_format($data, "d/m/Y");
 
+                            $nome =  htmlspecialchars($row['nome']);
+                            $capacidade   =  htmlspecialchars($row['capacidade']);
+                            $local          = htmlspecialchars($row['local']);
+
                             echo "<tr>" .
                                 "<th scope='row'>{$row['id']} </td>" .
-                                "<td> {$row['nome']} </td>" .
-                                "<td> {$row['capacidade']} </td>" .
+                                "<td> {$nome} </td>" .
+                                "<td> {$capacidade} </td>" .
                                 "<td> {$data_formatada} </td>" .
-                                "<td> {$row['local']} </td>" .
+                                "<td> {$local} </td>" .
                                 "<td>
                                     <a href='atiupdate.php?updateid={$row["id"]}' class='btn-solid theme-warning'>Alterar</a>
                                     <a href='atidelete.php?deleteid={$row["id"]}' class='btn-solid theme-danger'>Excluir</a>

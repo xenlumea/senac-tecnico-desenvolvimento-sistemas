@@ -160,12 +160,9 @@ if (isset($_POST['submit'])) {
                 }
                 $erros_array = [];
             }
-
-
             ?>
 
         </div>
-
     </main>
 </body>
 

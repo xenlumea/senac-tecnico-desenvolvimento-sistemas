@@ -26,18 +26,20 @@ if (isset($_POST['submit'])) {
 
     if (!is_numeric($capacidade)) {
         $erros_array[] = "O campo capacidade deve ser um número inteiro!";
-    }
+    } else {
+        $capacidade = (int) $capacidade;
 
-    $capacidade = (int) $capacidade;
-
-    if ($capacidade < 1) {
-        $erros_array[] = "O campo capacidade deve ser um número maior que 0!";
+        if ($capacidade < 1) {
+            $erros_array[] = "O campo capacidade deve ser um número maior que 0!";
+        }
     }
 
     if (($local == "")) {
         $erros_array[] = "É necessário selecionar um local!";
     } else {
-        $result_local = mysqli_query($con, "SELECT id, capacidade FROM LOCAL where id = '$local'");
+
+        $local_escapado = mysqli_real_escape_string($con, $local);
+        $result_local = mysqli_query($con, "SELECT id, capacidade FROM LOCAL where id = '$local_escapado'");
 
         if (mysqli_num_rows($result_local) !== 1) {
             $erros_array[] = "É necessário selecionar um local válido!";
@@ -70,7 +72,12 @@ if (isset($_POST['submit'])) {
         // GRAVANDO NO BANCO
 
         $data_formato_mysql = $data->format("Y-m-d");
-        $sql = "insert into atividade (nome, capacidade, data, idlocal) values ('$nome','$capacidade','$data_formato_mysql', '$local')";
+
+        $nome_escapado  =   mysqli_real_escape_string($con, $nome);
+        $local_escapado  =   mysqli_real_escape_string($con, $local);
+
+
+        $sql = "insert into atividade (nome, capacidade, data, idlocal) values ('$nome_escapado','$capacidade','$data_formato_mysql', '$local_escapado')";
         $result = mysqli_query($con, $sql);
 
         if ($result) {
@@ -113,7 +120,7 @@ if (isset($_POST['submit'])) {
                             <label for="nome" class="col-form-label ">NOME: </label>
                         </div>
                         <div class="col-auto">
-                            <input value='<?php echo $nome ?>' type="text" id="nome" name="nome" class="form-control">
+                            <input value='<?php echo htmlspecialchars($nome) ?>' type="text" id="nome" name="nome" class="form-control">
                         </div>
                     </div>
 
@@ -148,10 +155,10 @@ if (isset($_POST['submit'])) {
 
                                 if ($result_local) {
                                     while ($row = mysqli_fetch_assoc($result_local)) {
-                                        $id = $row['id'];
-                                        $nome = $row['nome'];
+                                        $local_id = $row['id'];
+                                        $local_nome = htmlspecialchars($row['nome']);
                                         $capacidade = $row['capacidade'];
-                                        $option = "<option value='$id'>$id - $nome - $capacidade Pessoas</option>";
+                                        $option = "<option value='$local_id'>$local_id - $local_nome - $capacidade Pessoas</option>";
                                         echo $option;
                                     }
                                 }
