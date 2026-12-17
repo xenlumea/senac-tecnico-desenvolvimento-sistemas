@@ -56,10 +56,9 @@ include('verifica_login.php');
                 </a>
             </div>
 
-            <div class="container d-flex  justify-content-center">
-
+            <div class="container d-flex  justify-content-center gap-5">
                 <a href="logout.php" class="btn-solid theme-danger">Logout</a>
-
+                <a href="troca_senha.php" class="btn-solid theme-warning">Trocar senha</a>
             </div>
 
         </main>

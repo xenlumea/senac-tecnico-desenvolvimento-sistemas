@@ -44,6 +44,7 @@
              <div class="py-3 px-2  rounded-5 bg-subtle-info ">
                  <label for="senha" class="form-label fw-bold">Senha: </label>
                  <input type="password" class="form-control" id="senha" name="senha" placeholder="Digite sua senha" />
+
              </div>
 
              <div class="text-center">

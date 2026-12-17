@@ -111,8 +111,7 @@ if (isset($_POST['submit'])) {
 
     <main>
         <div class="p-5 my-4 bg-white  border border-2 rounded-5 border-black
-        d-flex flex-column align-items-center
-        ">
+        d-flex flex-column align-items-center">
             <form method="post" class="d-flex flex-column gap-5 align-items-center">
                 <div class="d-flex flex-column gap-5 align-items-end">
                     <div class="row g-3 align-items-center">
@@ -172,7 +171,6 @@ if (isset($_POST['submit'])) {
                 <div>
                     <button class="largura-botao btn-solid theme-success" type="submit" name="submit">Cadastrar</button>
                     <a class="largura-botao btn-solid theme-warning" href="./atiselect.php">Voltar</a>
-
                 </div>
             </form>
 
